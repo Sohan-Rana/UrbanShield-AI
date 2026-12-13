@@ -43,8 +43,12 @@ def aoi_from_bbox(bbox: Iterable[float]):
     return ee.Geometry.Rectangle(list(bbox))
 
 
-def s1_collection(aoi, start: str, end: str, orbit: str | None = None):
-    """Sentinel-1 GRD IW VV collection, speckle-smoothed (focal median)."""
+def s1_collection(aoi, start: str, end: str, orbit: str | None = None, relative_orbit: int | None = None):
+    """Sentinel-1 GRD IW VV collection, speckle-smoothed (focal median).
+
+    SAR backscatter depends on viewing geometry, so a flood scene must only be
+    compared with a dry reference from the SAME ``relative_orbit`` (track number).
+    """
     ee = _ee()
     col = (
         ee.ImageCollection("COPERNICUS/S1_GRD")
@@ -56,12 +60,16 @@ def s1_collection(aoi, start: str, end: str, orbit: str | None = None):
     )
     if orbit:
         col = col.filter(ee.Filter.eq("orbitProperties_pass", orbit))
+    if relative_orbit is not None:
+        col = col.filter(ee.Filter.eq("relativeOrbitNumber_start", int(relative_orbit)))
     return col.map(lambda img: img.focal_median(50, "circle", "meters").copyProperties(img, img.propertyNames()))
 
 
-def dry_reference(aoi, years: Iterable[int]):
+def dry_reference(aoi, years: Iterable[int], relative_orbit: int | None = None):
+    """Median dry-season (Jan-Mar) VV; pass ``relative_orbit`` to match the flood scene's track."""
     cols = [
-        s1_collection(aoi, f"{y}-{DRY_SEASON['start_month']:02d}-01", f"{y}-{DRY_SEASON['end_month']:02d}-28")
+        s1_collection(aoi, f"{y}-{DRY_SEASON['start_month']:02d}-01", f"{y}-{DRY_SEASON['end_month']:02d}-28",
+                      relative_orbit=relative_orbit)
         for y in years
     ]
     merged = cols[0]
@@ -103,18 +111,29 @@ def export_to_drive(image, aoi, description: str, scale: int = 10, crs: str = "E
 
 
 def run_inventory(project: str, bbox, events: list[dict], ref_years: Iterable[int]):
-    """Start Drive exports for every event's flood mask plus the frequency map."""
+    """Start Drive exports for every event.
+
+    Each event dict needs: name, start, end (end is exclusive) and ``orbit``
+    (relative orbit number of the flood scene, e.g. 114). The dry reference is
+    built from the same relative orbit. Exports per event: flood mask, event VV
+    (dB) and reference VV (dB) so the local pipeline can reuse them.
+    """
     ee = init(project)
     aoi = aoi_from_bbox(bbox)
-    ref = dry_reference(aoi, ref_years)
     pw = jrc_permanent_water(aoi)
     masks = []
     tasks = []
     for ev in events:
-        img = s1_collection(aoi, ev["start"], ev["end"]).min()
+        orbit = int(ev["orbit"]) if ev.get("orbit") else None
+        if orbit is None:
+            raise ValueError(f"event {ev['name']}: add the relative orbit number (column 'orbit')")
+        ref = dry_reference(aoi, ref_years, relative_orbit=orbit)
+        img = s1_collection(aoi, ev["start"], ev["end"], relative_orbit=orbit).mean()
         fm = flood_mask(img, ref, permanent_water=pw)
         masks.append(fm)
         tasks.append(export_to_drive(fm, aoi, f"flood_{ev['name']}"))
+        tasks.append(export_to_drive(img.rename("VV_event"), aoi, f"event_{ev['name']}"))
+        tasks.append(export_to_drive(ref, aoi, f"ref_{ev['name']}"))
     if masks:
         freq = ee.ImageCollection(masks).mean().rename("flood_frequency")
         tasks.append(export_to_drive(freq, aoi, "flood_frequency"))

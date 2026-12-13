@@ -24,7 +24,8 @@ List the events you will map. Each needs a documented source.
 
 | Event ID | Start | End | Source (URL / document) | S1 scenes available? | Notes |
 |---|---|---|---|---|---|
-| event_01 | | | | | |
+| event_2026_07_13 | 2026-07-13 | 2026-07-14 | [Prothom Alo, 14 Jul 2026](https://en.prothomalo.com/amp/story/bangladesh/city/usi0knq887): heavy rain Sat night to Sun morning plus Monday morning; waterlogging at Mirpur, Motijheel, Arambagh, New Market etc. | Yes: 2026-07-13 12:03 UTC, ASCENDING, relative orbit 114 (checked in GEE). Dry reference Jan-Mar 2026: 6 scenes on orbit 114. | Drainage waterlogging, not river flood: SAR under-detection in dense urban areas expected. No rainfall total in the article. |
+| event_02 | | | | | |
 
 Save the final list as `research/flood_events.csv` (columns `name,start,end`) for `scripts/run_gee_flood.py`.
 
@@ -38,7 +39,7 @@ Save the final list as `research/flood_events.csv` (columns `name,start,end`) fo
 
 ## Feasibility decision
 
-- [ ] Enough S1 events with documented dates (target ≥ 5)
+- [ ] Enough S1 events with documented dates (target ≥ 5) — 1 of 5 so far
 - [ ] Independent validation data available for flood maps
 - [ ] Facility coverage acceptable (or limitation documented)
 - [ ] Deprivation indicator at ward level available

@@ -2,9 +2,10 @@
 
 Example:
     python scripts/run_gee_flood.py --project my-gee-project \
-        --events research/flood_events.csv --ref-years 2019 2020 2021
+        --events research/flood_events.csv --ref-years 2024 2025 2026
 
-flood_events.csv columns: name,start,end  (dates YYYY-MM-DD, from documented events)
+flood_events.csv columns: name,start,end,orbit,pass,source
+(dates YYYY-MM-DD, end exclusive; orbit = Sentinel-1 relative orbit number of the flood scene)
 """
 import argparse
 import csv
@@ -20,7 +21,7 @@ from urbanshield.geospatial.gee_flood import run_inventory
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True, help="Google Earth Engine cloud project id")
-    ap.add_argument("--events", required=True, help="CSV with name,start,end")
+    ap.add_argument("--events", required=True, help="CSV with name,start,end,orbit")
     ap.add_argument("--ref-years", nargs="+", type=int, required=True)
     a = ap.parse_args()
     cfg = load_config()
