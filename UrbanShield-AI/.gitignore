@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Data: keep folders, not large raw files
+data/raw/*
+data/processed/*
+data/validation/*
+!data/**/.gitkeep
+!data/**/README.md
+
+# Outputs (demo outputs are small and committed for the README; quick/real runs are not)
+outputs/*_quick/
+outputs/real/
+*.tif
+*.tiff

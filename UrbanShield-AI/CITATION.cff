@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "UrbanShield AI: An Explainable Geospatial Framework for Assessing Flood-Induced Disruptions in Essential Urban Service Accessibility"
+authors:
+  - family-names: Rana
+    given-names: Sohan
+    affiliation: "Daffodil International University"
+version: 0.1.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/Sohan-Rana/UrbanShield-AI"
+keywords: [flood, accessibility, geospatial AI, explainable AI, Sentinel-1, Dhaka, climate resilience, environmental justice]

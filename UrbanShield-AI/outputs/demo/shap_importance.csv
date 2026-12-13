@@ -1,0 +1,13 @@
+feature,mean_abs_shap
+deprivation,1.8036875
+tt_base_hospital,1.6269294
+flood_frequency,1.3789114
+dist_river_m,1.3667758
+pop_density,1.0512736
+slope_pct,0.50511336
+betweenness,0.36056176
+rainfall_mm,0.29817614
+elevation_m,0.24556084
+built_up,0.17330183
+road_density,0.05229508
+node_degree,0.014623435

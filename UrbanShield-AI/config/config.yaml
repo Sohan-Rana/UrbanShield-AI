@@ -1,0 +1,61 @@
+# UrbanShield AI — pipeline configuration
+# All distances in metres, speeds in km/h, times in minutes.
+
+project:
+  name: UrbanShield AI
+  random_seed: 42
+  output_dir: outputs
+
+study_area:
+  name: Dhaka Metropolitan Region
+  # Projected CRS for metric analysis (UTM zone 46N covers Dhaka)
+  crs_projected: "EPSG:32646"
+  crs_geographic: "EPSG:4326"
+  # Approximate bounding box (lon_min, lat_min, lon_max, lat_max) used by real-data loaders
+  bbox: [90.33, 23.68, 90.50, 23.90]
+
+grid:
+  cell_size_m: 250
+
+# Synthetic demo city — used only for testing and demonstrating the pipeline.
+# Results produced from this mode are NOT findings about Dhaka.
+demo:
+  n_rows: 40
+  n_cols: 40
+  n_flood_events: 8
+  n_hospitals: 6
+  n_schools: 18
+  n_emergency: 4
+  # Origin of the synthetic grid in projected coordinates (placed near Dhaka for map display only)
+  origin_x: 230000
+  origin_y: 2621000
+
+flood:
+  # Sentinel-1 VV backscatter thresholds (dB) used by the array-based change detection
+  vv_water_threshold_db: -18.0
+  change_threshold_db: -3.0
+  # A cell counts as "permanent water" if water in >= this share of dry-season scenes
+  permanent_water_frequency: 0.8
+  # A road edge counts as flooded if the flooded share of its cell >= this value
+  edge_flood_share: 0.3
+
+network:
+  default_speed_kmh: 20
+  # Speed multiplier on partially flooded roads (1.0 = no penalty; 0 = closed)
+  flooded_speed_factor: 0.0
+  max_travel_time_min: 120   # cap for unreachable destinations in loss metrics
+
+modelling:
+  target_quantile: 0.75        # top-quartile access loss = "high vulnerability"
+  spatial_block_size_cells: 8  # block size for spatial cross-validation
+  n_folds: 5
+  models: [logistic_regression, random_forest, xgboost]
+
+prioritisation:
+  weights:
+    flood_exposure: 0.30
+    access_loss: 0.35
+    population: 0.20
+    deprivation: 0.15
+  n_candidate_interventions: 25
+  top_k_report: 10

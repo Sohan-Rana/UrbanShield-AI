@@ -1,0 +1,52 @@
+{
+  "mode": "demo",
+  "synthetic": true,
+  "n_cells": 1600,
+  "n_modelled_cells": 1560,
+  "n_events": 8,
+  "worst_event": 6,
+  "flood_extent_cells_per_event": [
+    171,
+    63,
+    33,
+    204,
+    36,
+    243,
+    256,
+    36
+  ],
+  "edges_closed_worst": 580,
+  "exposure": {
+    "population_total": 2229528.8,
+    "population_in_flooded_cells_worst": 446253.4,
+    "population_lost_hospital_access_worst": 729874.8,
+    "population_lost_any_access_worst": 735119.8,
+    "pw_hospital_time_base_min": 6.248948861817869,
+    "pw_hospital_time_flood_min": 43.77746259338806,
+    "population_cut_off_but_not_flooded_worst": 289986.4
+  },
+  "inequality": {
+    "gini_access_loss_popweighted": 0.6997400469235591,
+    "gini_baseline_hospital_time": 0.36142422531048335,
+    "gini_flood_hospital_time": 0.5969807271657686,
+    "concentration_index_loss_by_deprivation": 0.6139432588735679
+  },
+  "morans_i_access_loss": {
+    "variable": "access_loss",
+    "I": 0.9237450464167342,
+    "expected_I": -0.0006414368184733803,
+    "z_sim": 69.63293033273992,
+    "p_sim": 0.001
+  },
+  "lisa_counts": {
+    "LL": 795,
+    "HH": 421,
+    "ns": 342,
+    "excluded": 40,
+    "LH": 2
+  },
+  "best_model": "xgboost",
+  "explained_model": "xgboost",
+  "positive_rate": 0.45256410256410257,
+  "runtime_s": 8.8
+}

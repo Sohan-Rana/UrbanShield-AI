@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urbanshield-ai"
+version = "0.1.0"
+description = "Explainable geospatial AI framework for flood-induced disruptions in essential urban service accessibility"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sohan Rana" }]
+dependencies = [
+  "numpy", "pandas", "scipy", "pyyaml", "geopandas>=0.14", "shapely>=2", "pyogrio",
+  "networkx>=3", "scikit-learn>=1.3", "xgboost>=2", "shap>=0.44", "esda", "libpysal",
+  "matplotlib", "plotly>=5.24",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.35"]
+real = ["osmnx>=1.9", "earthengine-api", "geemap", "rasterio"]
+dev = ["pytest", "ruff", "nbformat", "nbclient", "ipykernel"]
+
+[project.scripts]
+urbanshield = "urbanshield.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 120
