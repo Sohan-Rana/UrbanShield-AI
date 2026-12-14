@@ -436,8 +436,8 @@ If you use this work, please cite (to be updated after publication):
 ## Author
 
 **Sohan Rana (SR)**
-Software Engineering, Daffodil International University (DIU), Dhaka, Bangladesh
-Co-founder & COO, Honqio IT
+Software Engineering,  Dhaka, Bangladesh
+
 
 Contributions, suggestions and collaboration requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
