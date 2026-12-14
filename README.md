@@ -26,12 +26,6 @@ pytest -q                                    # 17 tests
 
 The pipeline writes maps, tables, metrics and a Markdown report to `outputs/demo/`.
 
-![Dashboard](docs/images/dashboard.png)
-
-![Overview maps](docs/images/overview_maps.png)
-
-> ⚠️ **Demo results are synthetic.** The demo city is generated to test and show the method end-to-end. Its numbers are **not** findings about Dhaka. Real-data mode is described in [`docs/real_data.md`](docs/real_data.md).
-
 ### Preliminary real-data scenario (Dhaka, 13 July 2026)
 
 Roads near news-reported waterlogging spots are **assumed** closed, and travel times on the OpenStreetMap network are compared with normal conditions.
@@ -458,7 +452,6 @@ If you use this work, please cite (to be updated after publication):
 
 **Sohan Rana (SR)**
 Software Engineering,  Dhaka, Bangladesh
-
 
 Contributions, suggestions and collaboration requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
