@@ -17,6 +17,9 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
+REAL = OUT / "real"
+SCENARIOS = {"A_trusted_roads": "Trusted road spots", "B_all_roads": "All road spots",
+             "C_all_spots": "All spots incl. neighbourhoods"}
 
 st.set_page_config(page_title="UrbanShield AI", page_icon="🛡️", layout="wide")
 
@@ -48,7 +51,49 @@ def load(mode: str):
     return grid, fac, roads, metrics, tables
 
 
-modes = [p.name for p in OUT.iterdir() if (p / "metrics.json").exists()] if OUT.exists() else []
+def show_real():
+    """Preliminary real-data view: the hotspot road-closure scenario."""
+    res = pd.read_csv(REAL / "hotspot_access.csv")
+    st.info("**Preliminary real-data scenario.** Dhaka population grid and OpenStreetMap roads; waterlogging "
+            "spots from news reports of one event (13 July 2026). Roads near the spots are ASSUMED closed. "
+            "Traffic congestion is not modelled and spot locations are still being checked.", icon="ℹ️")
+    st.title("UrbanShield AI")
+    st.markdown("*If roads near reported waterlogging were closed, who would find it harder to reach services?*")
+
+    a, b, c3 = st.columns(3)
+    scenario = a.selectbox("Spots used", list(res["scenario"].unique()),
+                           format_func=lambda x: SCENARIOS.get(x, x))
+    radius = b.selectbox("Closure radius (m)", sorted(res["radius_m"].unique(), reverse=True))
+    facility = c3.selectbox("Service", ["hospital", "school", "emergency"],
+                            format_func=lambda x: "hospital / clinic" if x == "hospital" else x)
+    row = res[(res["scenario"] == scenario) & (res["radius_m"] == radius) & (res["facility"] == facility)].iloc[0]
+
+    m = st.columns(4)
+    m[0].metric("Spots used", f"{row['spots']:.0f}")
+    m[1].metric("People delayed 5+ min", f"{row['pop_delayed_5min']:,.0f}")
+    m[2].metric("Nearest junction closed", f"{row['pop_cut_off']:,.0f}",
+                help="Every road at the cell's nearest junction is closed. Partly a modelling artefact: "
+                     "do not read it as people physically stranded.")
+    m[3].metric("Mean extra time", f"{row['mean_delay_min']:.2f} min",
+                help="Population-weighted, among people who can still reach the service")
+
+    png = REAL / "hotspot_access_map.png"
+    if png.exists():
+        st.subheader("Map: trusted road spots, 250 m, hospital / clinic")
+        st.caption("This picture is fixed; it does not change with the selections above.")
+        st.image(str(png), width=700)
+    st.subheader("All scenarios")
+    st.dataframe(res, use_container_width=True, hide_index=True)
+    st.download_button("Results (CSV)", (REAL / "hotspot_access.csv").read_bytes(), "hotspot_access.csv")
+
+
+has_real = (REAL / "hotspot_access.csv").exists()
+modes = [p.name for p in OUT.iterdir() if (p / "metrics.json").exists() and p.name != "real"] if OUT.exists() else []
+if has_real:
+    views = ["Real data (preliminary)"] + (["Demo (synthetic)"] if modes else [])
+    if st.sidebar.radio("Results", views) == views[0]:
+        show_real()
+        st.stop()
 if not modes:
     st.error("No pipeline outputs found. Run `python -m urbanshield.pipeline --mode demo` first.")
     st.stop()
