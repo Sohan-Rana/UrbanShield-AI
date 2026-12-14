@@ -1,0 +1,38 @@
+event,spot_id,name,granularity,geocode_query,depth_note,source,source_date,alt_query
+event_2026_07_13,s001,Dhaka Gate road near Banani graveyard,road,"Dhaka Gate, Banani, Dhaka, Bangladesh",waterlogging on both carriageways,DhakaTimes24,2026-07-13,"Banani Graveyard, Dhaka, Bangladesh"
+event_2026_07_13,s002,Banani-Kakoli elevated expressway exit ramp,junction,"Banani Kakoli flyover ramp, Dhaka, Bangladesh",light water accumulation,DhakaTimes24,2026-07-13,"Kakoli, Dhaka, Bangladesh"
+event_2026_07_13,s003,Cantonment Girls School front (ECB area),road,"Cantonment Girls Public School and College, ECB Chattar, Dhaka, Bangladesh",standing water slowing traffic,DhakaTimes24,2026-07-13,"ECB Chattar, Dhaka, Bangladesh"
+event_2026_07_13,s004,Road in front of Jamuna Future Park,road,"Jamuna Future Park, Dhaka, Bangladesh",rainwater pooling,DhakaTimes24,2026-07-13,
+event_2026_07_13,s005,Kazipara (Begum Rokeya Sarani toward Mirpur-10),road,"Kazipara, Mirpur, Dhaka, Bangladesh",knee-deep; ~250 m stretch largely submerged; still standing ~33 h after rain,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s006,Mirpur-1 near Priyanka Chinese Restaurant,road,"Mirpur 1, Dhaka, Bangladesh",stagnant water on road,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s007,Kalshi Road,road,"Kalshi Road, Dhaka, Bangladesh",stagnant water 12:00-16:00,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s008,Sobhanbagh,area,"Sobhanbagh, Dhaka, Bangladesh",stagnant water 12:00-16:00,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s009,Tollabag,area,"Tolarbag, Mirpur, Dhaka, Bangladesh",knee-deep ~100 m stretch to Shukrabad Jam-e-Mosque around 14:00,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s010,Shukrabad,area,"Shukrabad, Dhaka, Bangladesh",stagnant water 12:00-16:00,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s011,Paschim Rajabazar,area,"Paschim Rajabazar, Dhaka, Bangladesh",stagnant water 12:00-16:00,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s012,Tanpara,area,"Tanpara, Dhaka, Bangladesh",stagnant water 12:00-16:00,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s013,Jamtala (Khilkhet),area,"Jamtola, Khilkhet, Dhaka, Bangladesh",stagnant water 12:00-16:00,ProthomAlo-EN,2026-07-14,"Jamtola, Dhaka, Bangladesh"
+event_2026_07_13,s014,New Market (Dhanmondi Hawkers' Market / Nurjahan Super Market),junction,"New Market, Dhaka, Bangladesh",knee-deep ~14:30; water entered ground floors,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s015,Orphanage Road (Lalbagh),road,"Orphanage Road, Lalbagh, Dhaka, Bangladesh",knee-deep 15:00-15:30,ProthomAlo-EN,2026-07-14,"Orphanage Road, Dhaka, Bangladesh"
+event_2026_07_13,s016,BISE Dhaka office area (Bakshibazar),junction,"Board of Intermediate and Secondary Education, Dhaka, Bakshibazar, Bangladesh",knee-deep 15:00-15:30,ProthomAlo-EN,2026-07-14,"Dhaka Education Board, Dhaka, Bangladesh"
+event_2026_07_13,s017,Shahidullah Hall area (Dhaka University),area,"Shahidullah Hall, University of Dhaka, Bangladesh",knee-deep 15:00-15:30,ProthomAlo-EN,2026-07-14,"Dhaka University, Dhaka, Bangladesh"
+event_2026_07_13,s018,Zahir Raihan Road (beside Dhaka Medical College),road,"Zahir Raihan Road, Dhaka, Bangladesh",water accumulation; depth not given,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s019,Chankharpul,junction,"Chankharpul, Dhaka, Bangladesh",water accumulation; depth not given,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s020,Bakshibazar intersection,junction,"Bakshi Bazar, Dhaka, Bangladesh",water accumulation; depth not given,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s021,Motijheel,area,"Motijheel, Dhaka, Bangladesh",water accumulation; depth not given,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s022,Arambagh,area,"Arambagh, Dhaka, Bangladesh",students wading knee-deep water,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s023,Naya Paltan,area,"Naya Paltan, Dhaka, Bangladesh",water accumulation; depth not given,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s024,Fakirapool,junction,"Fakirapool, Dhaka, Bangladesh",water accumulation; depth not given,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s025,Shantinagar,area,"Shantinagar, Dhaka, Bangladesh",water accumulation; depth not given,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s026,Kathalbagan,area,"Kathalbagan, Dhaka, Bangladesh",water accumulation; depth not given,ProthomAlo-EN,2026-07-14,
+event_2026_07_13,s027,Bangshal,area,"Bangshal, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,
+event_2026_07_13,s028,Tantibazar,area,"Tanti Bazar, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,
+event_2026_07_13,s029,Green Road,road,"Green Road, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,
+event_2026_07_13,s030,Panthapath,road,"Panthapath, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,
+event_2026_07_13,s031,Tejturi Bazar,area,"Tejturi Bazar, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,
+event_2026_07_13,s032,Monipuripara,area,"Monipuripara, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,"Monipuri Para, Dhaka, Bangladesh"
+event_2026_07_13,s033,Shewrapara,area,"Shewrapara, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,
+event_2026_07_13,s034,Kuril,area,"Kuril, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,
+event_2026_07_13,s035,Dholai Khal,area,"Dholaikhal, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,
+event_2026_07_13,s036,Jatrabari,area,"Jatrabari, Dhaka, Bangladesh",listed as waterlogged,DhakaTribune,2026-07-13,
+event_2026_07_13,s037,Bangshal to Gulistan road,road,"Gulistan, Dhaka, Bangladesh",road submerged,DhakaTribune,2026-07-13,
