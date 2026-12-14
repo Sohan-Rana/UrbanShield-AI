@@ -32,6 +32,27 @@ The pipeline writes maps, tables, metrics and a Markdown report to `outputs/demo
 
 > ⚠️ **Demo results are synthetic.** The demo city is generated to test and show the method end-to-end. Its numbers are **not** findings about Dhaka. Real-data mode is described in [`docs/real_data.md`](docs/real_data.md).
 
+### Preliminary real-data scenario (Dhaka, 13 July 2026)
+
+Roads near news-reported waterlogging spots are **assumed** closed, and travel times on the OpenStreetMap network are compared with normal conditions.
+
+| Input | Status |
+|---|---|
+| Population grid (Earth Engine export) | ✅ used |
+| OSM roads and facilities | ✅ used (completeness not yet checked) |
+| Waterlogging spots | 🟡 news reports, one event, locations under review |
+| Traffic congestion | ⬜ not modelled |
+| Deprivation data | ⬜ missing |
+
+This is a scenario, not a measurement of real closures, and not a final finding.
+
+```bash
+python scripts/prepare_real_from_gee.py
+python scripts/download_osm.py
+python scripts/run_hotspot_access.py
+streamlit run dashboard/app.py
+```
+
 ### What is already implemented (v0.1)
 
 | Component | Status | Code |
@@ -47,7 +68,7 @@ The pipeline writes maps, tables, metrics and a Markdown report to `outputs/demo
 | Sensitivity analysis | ✅ | `evaluation/sensitivity.py` |
 | Streamlit dashboard | ✅ | `dashboard/app.py` |
 | 5 executed notebooks, tests, CI | ✅ | `notebooks/`, `tests/`, `.github/` |
-| Real Dhaka data run | ⬜ next step | `docs/real_data.md` |
+| Real Dhaka data run | 🟡 preliminary scenario (one event) | `scripts/run_hotspot_access.py` |
 
 ---
 
@@ -324,7 +345,7 @@ Full guide: [`docs/real_data.md`](docs/real_data.md).
 - [ ] Literature review and research gap
 - [ ] Data inventory and feasibility report
 - [ ] Sentinel-1 flood inventory
-- [ ] Road network and facility dataset
+- [x] Road network and facility dataset
 - [ ] Baseline accessibility analysis
 - [ ] Flood-scenario accessibility analysis
 - [ ] ML models + SHAP explanations
